@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-25T00:00:00Z",
+  "title": "Design System: Quant Terminal",
+  "extensions": {
+    "colorMeta": {
+      "void-black":         { "role": "neutral",  "displayName": "Void Black",          "canonical": "#05060a", "tonalRamp": ["#05060a","#0a0c12","#0f121b","#161a26","#1e2332","#2a3042","#3d4560","#5a6480"] },
+      "panel-surface":      { "role": "neutral",  "displayName": "Panel Surface",        "canonical": "#0f121b", "tonalRamp": ["#05060a","#0a0c12","#0f121b","#161a26","#1e2332","#2a3042","#3d4560","#5a6480"] },
+      "panel-surface-deep": { "role": "neutral",  "displayName": "Panel Surface Deep",   "canonical": "#0a0c12", "tonalRamp": ["#05060a","#0a0c12","#0f121b","#161a26","#1e2332","#2a3042","#3d4560","#5a6480"] },
+      "hover-surface":      { "role": "neutral",  "displayName": "Hover Surface",        "canonical": "#161a26", "tonalRamp": ["#05060a","#0a0c12","#0f121b","#161a26","#1e2332","#2a3042","#3d4560","#5a6480"] },
+      "circuit-gray":       { "role": "neutral",  "displayName": "Circuit Gray",         "canonical": "#222838", "tonalRamp": ["#111520","#1a1f2e","#222838","#2d3448","#3a4258","#4a5270","#606882","#8090a8"] },
+      "dim-indicator":      { "role": "neutral",  "displayName": "Dim Indicator",        "canonical": "#7c869c", "tonalRamp": ["#3a4050","#4a5060","#5a6070","#6a7080","#7c869c","#9098b0","#aab0c4","#c8ccd8"] },
+      "electric-mint":      { "role": "primary",  "displayName": "Electric Mint",        "canonical": "#5eead4", "tonalRamp": ["#0e4438","#1a6655","#268870","#34b090","#5eead4","#80f0df","#a4f5e8","#c8faf3"] },
+      "electric-mint-dim":  { "role": "primary",  "displayName": "Electric Mint Dim",    "canonical": "#2dd4bf", "tonalRamp": ["#0e4438","#1a6655","#268870","#2dd4bf","#5eead4","#80f0df","#a4f5e8","#c8faf3"] },
+      "electric-mint-glow": { "role": "primary",  "displayName": "Electric Mint Glow",   "canonical": "#99f6e4", "tonalRamp": ["#1a6655","#268870","#34b090","#5eead4","#80f0df","#99f6e4","#b8faf0","#d0fdf6"] },
+      "bull-green":         { "role": "tertiary", "displayName": "Bull Green",            "canonical": "#34d399", "tonalRamp": ["#0a3828","#145a3e","#1e7a58","#28a078","#34d399","#60e0b0","#8eeac8","#bcf5e0"] },
+      "bear-red":           { "role": "tertiary", "displayName": "Bear Red",              "canonical": "#fb5b6b", "tonalRamp": ["#3a0810","#601020","#8a1830","#b82040","#fb5b6b","#fc8090","#fdb0b8","#fed0d4"] },
+      "body-text":          { "role": "neutral",  "displayName": "Body Text",             "canonical": "#e7ebf3", "tonalRamp": ["#6a7080","#8090a8","#a0acc0","#b8c2d4","#ccd4e4","#dce4f0","#e7ebf3","#f4f6fa"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline",  "purpose": "Widget titles, section headers, dialog headings." },
+      "body":     { "displayName": "Body",      "purpose": "Descriptions, help text, status messages." },
+      "label":    { "displayName": "Label",     "purpose": "Column headers in data tables, form field labels. Always uppercase with wide tracking." },
+      "data":     { "displayName": "Data/Mono", "purpose": "All numeric runtime values — prices, P&L, quantities, percentages. Tabular figures mandatory." }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 40px -12px rgba(0,0,0,0.7)",
+        "purpose": "Applied to every widget panel. Lifts the surface off the void-black ground."
+      },
+      {
+        "name": "glow",
+        "value": "0 0 0 1px rgba(94,234,212,0.25), 0 0 28px -6px rgba(94,234,212,0.35)",
+        "purpose": "Reserved for interactive focus/active state. The ring communicates 'live'; never apply at rest."
+      }
+    ],
+    "motion": [
+      { "name": "grid-item",     "value": "transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "react-grid-layout item repositioning during drag." },
+      { "name": "standard",      "value": "all 150ms ease",                                  "purpose": "Button, input, and icon state transitions." },
+      { "name": "modal-reveal",  "value": "opacity 200ms ease, transform 200ms ease",        "purpose": "Widget picker overlay and panel reveal (framer-motion)." },
+      { "name": "pulse-line",    "value": "pulseLine 2.4s ease-in-out infinite",             "purpose": "Header logo beacon — the only persistent idle animation. Signals live connection." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Highest-priority CTA. Used for Preview Order — the single highest-stakes action in the terminal.",
+      "html": "<button class=\"ds-btn-primary\">Preview order</button>",
+      "css": ".ds-btn-primary { background: #5eead4; color: #05060a; padding: 8px 12px; border-radius: 8px; border: none; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 150ms ease, opacity 150ms ease; width: 100%; } .ds-btn-primary:hover { background: #99f6e4; } .ds-btn-primary:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action. Cancel, Edit, Locked state toggle. Never for primary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Edit</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: #7c869c; padding: 8px 12px; border-radius: 8px; border: 1px solid #222838; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 150ms ease, border-color 150ms ease; } .ds-btn-ghost:hover { color: #e7ebf3; border-color: #3d4560; } .ds-btn-ghost:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Confirm Buy Button",
+      "kind": "button",
+      "refersTo": "button-confirm-buy",
+      "description": "Destructive-weight confirm for BUY order execution. Green fill is the only valid use of bull-green on a button.",
+      "html": "<button class=\"ds-btn-buy\">Confirm BUY</button>",
+      "css": ".ds-btn-buy { background: rgba(52,211,153,0.9); color: #05060a; padding: 8px 12px; border-radius: 8px; border: none; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 150ms ease, opacity 150ms ease; flex: 1; } .ds-btn-buy:hover { background: #34d399; } .ds-btn-buy:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "All text and numeric inputs. Mono font is mandatory — users type prices and quantities.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Limit price</span><input class=\"ds-input\" type=\"number\" placeholder=\"0.00\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; } .ds-field-label { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: #7c869c; } .ds-input { background: #0a0c12; border: 1px solid #222838; border-radius: 6px; padding: 6px 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #e7ebf3; outline: none; width: 100%; transition: border-color 150ms ease; } .ds-input::placeholder { color: #7c869c; } .ds-input:focus { border-color: rgba(94,234,212,0.6); } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Widget Panel",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "The atomic UI unit. Every information surface in the terminal is a Panel with a WidgetShell header.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-header\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#5eead4\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"></polyline></svg><span class=\"ds-panel-title\">Holdings</span></div><div class=\"ds-panel-body\">Widget content</div></div>",
+      "css": ".ds-panel { height: 100%; border-radius: 14px; border: 1px solid #222838; background: rgba(15,18,27,0.8); backdrop-filter: blur(4px); box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 40px -12px rgba(0,0,0,0.7); overflow: hidden; display: flex; flex-direction: column; } .ds-panel-header { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #222838; padding: 8px 12px; flex-shrink: 0; } .ds-panel-title { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.025em; color: rgba(255,255,255,0.9); } .ds-panel-body { flex: 1; min-height: 0; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "BUY/SELL toggle and Order Type selector. Inner-rail pattern: dark container with mint-tinted active item.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-item ds-seg-active-buy\">BUY</button><button class=\"ds-seg-item ds-seg-inactive\">SELL</button></div>",
+      "css": ".ds-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #0a0c12; border-radius: 8px; padding: 4px; } .ds-seg-item { border-radius: 6px; padding: 6px 4px; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-seg-active-buy { background: rgba(52,211,153,0.2); color: #34d399; } .ds-seg-active-sell { background: rgba(251,91,107,0.2); color: #fb5b6b; } .ds-seg-inactive { background: transparent; color: #7c869c; } .ds-seg-inactive:hover { color: #e7ebf3; }"
+    },
+    {
+      "name": "Holdings Row",
+      "kind": "custom",
+      "refersTo": "card-panel",
+      "description": "The signature data row. Symbol + instrument type / last price / quantity / P&L in a 12-column grid. All values in JetBrains Mono with tabular figures.",
+      "html": "<button class=\"ds-row\"><span class=\"ds-row-symbol\"><span class=\"ds-row-ticker\">AAPL</span><span class=\"ds-row-type\">US_STOCK</span></span><span class=\"ds-row-value\">$228.52</span><span class=\"ds-row-muted\">15</span><span class=\"ds-row-pnl ds-pnl-up\"><span>+$34.20</span><span class=\"ds-row-pct\">+1.52%</span></span></button>",
+      "css": ".ds-row { display: grid; grid-template-columns: 4fr 3fr 2fr 3fr; align-items: center; gap: 8px; padding: 10px 16px; background: transparent; border: none; cursor: pointer; transition: background 150ms ease; width: 100%; text-align: left; } .ds-row:hover { background: rgba(22,26,38,0.6); } .ds-row-symbol { display: flex; flex-direction: column; } .ds-row-ticker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; font-weight: 600; color: #e7ebf3; font-variant-numeric: tabular-nums; } .ds-row-type { font-size: 11px; color: #7c869c; font-family: 'Space Grotesk', system-ui, sans-serif; } .ds-row-value { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #e7ebf3; text-align: right; font-variant-numeric: tabular-nums; } .ds-row-muted { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #7c869c; text-align: right; font-variant-numeric: tabular-nums; } .ds-row-pnl { display: flex; flex-direction: column; text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; font-variant-numeric: tabular-nums; } .ds-pnl-up { color: #34d399; } .ds-pnl-down { color: #fb5b6b; } .ds-row-pct { font-size: 11px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument Panel",
+    "overview": "A personal trading terminal that looks like it was assembled by the person who uses it — not purchased. The aesthetic is aerospace-meets-command-line: near-black surfaces lit by a single electric-mint accent, a 32px engineering-grid backdrop, JetBrains Mono for every number that matters. Space Grotesk handles the chrome; the mono stack handles everything where precision is at stake.\n\nDensity is a feature. The user built this dashboard and knows every metric cold. Nothing explains itself. The interface trusts competence and rewards attention — a configurable instrument panel where every component exists because it earns its keep.\n\nThe system rejects two failure modes of financial UI: the retail-brokerage gamification of Robinhood (bright, rounded, candy-colored, built for dopamine loops), and the chart-maximalism of TradingView (every indicator visible at once, toolbar-heavy, information as overwhelming spectacle rather than readable signal). Here, information density is calibrated, not inflated.",
+    "keyCharacteristics": [
+      "Near-void ground (#05060a) with a 32px teal-tinted engineering grid at 6% opacity",
+      "One accent color — electric mint (#5eead4) — used exclusively for active state, primary action, and live-data signal",
+      "Monospace + tabular-num rendering for all data values; no mixing sans and mono in the same data cell",
+      "Structural shadows that lift panels from the void; no tonal-layering approximation of depth",
+      "Semantic P&L color vocabulary (#34d399 / #fb5b6b) reserved strictly for gains and losses",
+      "Reduced-motion handled globally at the root; animation is state feedback, never decoration"
+    ],
+    "rules": [
+      { "name": "The Scarcity Rule",     "body": "Electric mint appears on ≤15% of any given screen. Its readability in the dark comes from its rarity. A screen where mint appears on every icon, every border, and every label is a screen where nothing is a signal.", "section": "colors" },
+      { "name": "The P&L Firewall",      "body": "Bull green and bear red are reserved exclusively for price movement semantics. Never use them for generic success/error UI, status badges, or icon color. A user who sees green expects a gain; violating that expectation erodes trust in the data.", "section": "colors" },
+      { "name": "The Mono Firewall",     "body": "Every number that can change at runtime renders in JetBrains Mono with tabular figures. Mixing font-sans into a data cell because it 'looks cleaner' breaks column alignment. Forbidden.", "section": "typography" },
+      { "name": "The Flat-at-Rest Rule", "body": "Shadows convey lift; glow conveys live. Nothing is decorated with shadow or glow at its default resting state unless it is a panel lifted off the grid or an element actively receiving real-time data.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do render every runtime number in JetBrains Mono with font-variant-numeric: tabular-nums. No exceptions.",
+      "Do use electric mint (#5eead4) only for the primary CTA, active/selected state indicators, and live-data signals.",
+      "Do keep bull green (#34d399) and bear red (#fb5b6b) strictly for price movement semantics.",
+      "Do separate information levels with border-line hairlines and text-muted labels rather than card nesting.",
+      "Do use backdrop-blur-sm on panel surfaces and backdrop-blur-md on the top bar only.",
+      "Do include @media (prefers-reduced-motion: reduce) alternatives for every transition.",
+      "Do use the Panel + WidgetShell shell for every new information surface."
+    ],
+    "donts": [
+      "Don't use electric mint on inactive state icons, decorative borders, or background fills.",
+      "Don't add border-left colored stripes to cards, list items, or callouts.",
+      "Don't build anything resembling a Robinhood or retail brokerage surface: bright backgrounds, candy accent colors, rounded-full pill buttons, gamification patterns.",
+      "Don't replicate TradingView density patterns: multiple toolbar rows, stacked indicator dropdowns, labels on every data point.",
+      "Don't use gradient text (background-clip: text). Single solid color for all text.",
+      "Don't nest a Panel inside a Panel. Use bg-ink-800/70 rounded-lg border border-line for inner sections.",
+      "Don't use display fonts or heavy tracking on numeric data.",
+      "Don't add ambient animation to idle elements — only the header logo beacon pulses at idle."
+    ]
+  }
+}
